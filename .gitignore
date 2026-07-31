@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.pyc
+
+# Pillow Layer
+pillow/
+pillow.libs/
+pillow-*.dist-info/
+
+# VS Code
+.vscode/
+
+# Environment
+.env
+
+# Git
+.git/
+
+# OS
+.DS_Store
+Thumbs.db

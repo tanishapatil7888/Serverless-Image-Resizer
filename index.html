@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AWS Serverless Image Resizer</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Serverless Image Resizer</h1>
+
+        <p class="subtitle">
+            AWS Lambda • Amazon S3 • Pillow • CloudWatch Logs
+        </p>
+
+        <div class="button-section">
+
+            <input type="file" id="imageFile" hidden>
+
+            <label for="imageFile" class="btn choose-btn">
+                Choose Image
+            </label>
+
+            <button class="btn resize-btn" onclick="previewImage()">
+                Resize Image
+            </button>
+
+        </div>
+
+
+        <div class="image-container">
+
+            <!-- ORIGINAL IMAGE -->
+
+            <div class="card">
+
+                <h2>Original Image</h2>
+
+                <img id="preview">
+
+                <div class="info">
+
+                    <p id="fileName"></p>
+                    <p id="width"></p>
+                    <p id="height"></p>
+                    <p id="size"></p>
+
+                </div>
+
+            </div>
+
+
+            <!-- RESIZED IMAGE -->
+
+            <div class="card" id="resizedCard">
+
+                <h2>Resized Image</h2>
+
+                <img id="resizePreview">
+
+                <div class="info">
+
+                    <p id="newWidth"></p>
+                    <p id="newHeight"></p>
+                    <p id="newSize"></p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- PROCESSING STATUS -->
+
+        <div class="status-section">
+
+            <h2>Processing Status</h2>
+
+            <div class="loader" id="loader"></div>
+
+            <h3 class="status">
+                Waiting For Image Upload...
+            </h3>
+
+        </div>
+
+
+
+        <!-- IMAGE ANALYTICS -->
+
+        <div class="analytics">
+
+            <h2>Image Analytics</h2>
+
+            <p id="saved"></p>
+
+            <p id="reduction"></p>
+
+            <p id="processingTime"></p>
+
+        </div>
+
+
+        <!-- DOWNLOAD BUTTON -->
+
+        <button class="download-btn"
+            onclick="downloadImage()">
+
+            Download Resized Image
+
+        </button>
+
+
+
+        <!-- AWS SERVICES -->
+
+
+        <div class="services">
+
+            <h2>AWS Services Used</h2>
+
+            <div class="service-box">Amazon S3</div>
+            <div class="service-box">AWS Lambda</div>
+            <div class="service-box">CloudWatch</div>
+            <div class="service-box">Lambda Layer</div>
+            <div class="service-box">Pillow Library</div>
+            <div class="service-box">S3 Trigger</div>
+
+        </div>
+
+    </div>
+
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
